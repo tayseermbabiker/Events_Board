@@ -8,76 +8,68 @@ function addIndustryPlaceholder(wrapper, industry) {
   wrapper.appendChild(label);
 }
 
-/**
- * Create event card DOM element
- * @param {object} event - Event data from Airtable
- * @returns {HTMLElement} Event card element
- */
+// Industry pill: short uppercase label + colour class (matches Conferix social graphics)
+const INDUSTRY_PILLS = {
+  'Finance':                    { label: 'Finance',      cls: 'finance' },
+  'Tech & AI':                  { label: 'Tech & AI',    cls: 'tech' },
+  'Energy & Government':        { label: 'Energy & Gov', cls: 'energy' },
+  'Healthcare':                 { label: 'Healthcare',   cls: 'health' },
+  'Legal':                      { label: 'Legal',        cls: 'legal' },
+  'Real Estate & Construction': { label: 'Real Estate',  cls: 'realestate' },
+  'Hospitality & F&B':          { label: 'Hospitality',  cls: 'hospitality' },
+  'Startups':                   { label: 'Startups',     cls: 'startups' },
+  'General':                    { label: 'General',      cls: 'general' },
+};
+
+function getIndustryPill(industry) {
+  return INDUSTRY_PILLS[industry] || { label: industry || 'Event', cls: 'general' };
+}
+
+// "December 14, 2026" or "Dec 14 – 16, 2026" for multi-day events
+function formatCardDate(start, end) {
+  const s = new Date(start);
+  if (isNaN(s)) return '';
+  const long = { month: 'long', day: 'numeric', year: 'numeric' };
+  if (!end) return s.toLocaleDateString('en-US', long);
+  const e = new Date(end);
+  if (isNaN(e) || e.toDateString() === s.toDateString() || e < s) {
+    return s.toLocaleDateString('en-US', long);
+  }
+  const sameYear = s.getFullYear() === e.getFullYear();
+  const sameMonth = sameYear && s.getMonth() === e.getMonth();
+  if (sameMonth) {
+    return `${s.toLocaleDateString('en-US', { month: 'short' })} ${s.getDate()} – ${e.getDate()}, ${e.getFullYear()}`;
+  }
+  const short = { month: 'short', day: 'numeric' };
+  return sameYear
+    ? `${s.toLocaleDateString('en-US', short)} – ${e.toLocaleDateString('en-US', short)}, ${e.getFullYear()}`
+    : `${s.toLocaleDateString('en-US', { ...short, year: 'numeric' })} – ${e.toLocaleDateString('en-US', { ...short, year: 'numeric' })}`;
+}
+
+const PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+
 function createEventCard(event) {
-  const card = document.createElement('div');
-  card.className = 'event-card';
+  const card = document.createElement('article');
+  card.className = 'cx-card';
   card.setAttribute('data-event-id', event.id);
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', `${event.title} — view event details`);
   card.onclick = () => openEventModal(event);
+  card.onkeydown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEventModal(event); }
+  };
 
-  // Image wrapper with gradient overlay
-  const imageWrapper = document.createElement('div');
-  imageWrapper.className = 'event-card-image-wrapper';
+  const pill = getIndustryPill(event.industry);
+  const location = event.city || 'UAE';
 
-  // Event image or industry placeholder
-  if (event.image_url) {
-    const img = document.createElement('img');
-    img.className = 'event-card-image';
-    img.src = event.image_url;
-    img.alt = event.title;
-    img.loading = 'lazy';
-    img.onerror = function() { addIndustryPlaceholder(this.parentElement, event.industry); this.remove(); };
-    imageWrapper.appendChild(img);
-  } else {
-    addIndustryPlaceholder(imageWrapper, event.industry);
-  }
-
-  // Category badge (top-left)
-  if (event.industry) {
-    const categoryBadge = document.createElement('span');
-    categoryBadge.className = 'category-badge';
-    categoryBadge.textContent = event.industry;
-    imageWrapper.appendChild(categoryBadge);
-  }
-
-  card.appendChild(imageWrapper);
-
-  // Card content
-  const content = document.createElement('div');
-  content.className = 'event-card-content';
-
-  // Event title
-  const title = document.createElement('h3');
-  title.className = 'event-title';
-  title.textContent = truncateText(event.title, 80);
-  content.appendChild(title);
-
-  // Event meta information
-  const meta = document.createElement('div');
-  meta.className = 'event-meta';
-
-  // Date
-  const dateItem = document.createElement('div');
-  dateItem.className = 'event-meta-item';
-  dateItem.innerHTML = `
-    <span class="icon">📅</span>
-    <span>${formatDate(event.start_date)} • ${formatTime(event.start_date)}</span>
+  card.innerHTML = `
+    <span class="cx-pill cx-pill--${pill.cls}">${escapeHtml(pill.label)}</span>
+    <h3 class="cx-card-title">${escapeHtml(truncateText(event.title, 90))}</h3>
+    <p class="cx-card-date">${escapeHtml(formatCardDate(event.start_date, event.end_date))}</p>
+    <span class="cx-loc">${PIN_SVG}${escapeHtml(location)}</span>
+    <span class="cx-card-link">View Event <span aria-hidden="true">&rarr;</span></span>
   `;
-  meta.appendChild(dateItem);
-
-  content.appendChild(meta);
-
-  // View details hint
-  const detailsHint = document.createElement('p');
-  detailsHint.className = 'view-details-hint';
-  detailsHint.textContent = 'View details \u2192';
-  content.appendChild(detailsHint);
-
-  card.appendChild(content);
 
   return card;
 }

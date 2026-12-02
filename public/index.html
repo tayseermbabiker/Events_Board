@@ -80,153 +80,156 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/mobile.css">
     <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/redesign.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <a href="https://conferix.com/" class="logo" style="text-decoration:none;">
-                    <h1>Conferix <span class="logo-region">UAE</span></h1>
-                    <p class="tagline">Professional Events, Curated</p>
+    <!-- Atmospheric header -->
+    <header class="cx-hero">
+        <svg class="cx-skyline" viewBox="0 0 640 360" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+                <!-- Sheikh Zayed Grand Mosque domes -->
+                <path d="M40 360 V320 H230 V360"/>
+                <path d="M70 320 Q70 296 92 290 Q114 296 114 320"/>
+                <path d="M118 320 Q118 284 140 274 Q162 284 162 320"/><path d="M140 274 V262"/>
+                <path d="M166 320 Q166 296 188 290 Q210 296 210 320"/>
+                <path d="M54 320 V270 M50 270 H58 M54 270 V256"/>
+                <path d="M222 320 V270 M218 270 H226 M222 270 V256"/>
+                <!-- Low towers -->
+                <path d="M250 360 V250 H274 V360"/>
+                <path d="M282 360 V214 L296 196 L310 214 V360"/>
+                <!-- Curved towers -->
+                <path d="M322 360 V180 Q334 160 346 176 V360"/>
+                <path d="M352 360 V150 Q366 126 380 146 V360"/>
+                <!-- Burj Khalifa -->
+                <path d="M404 360 V280 H412 V220 H418 V160 H424 V100 H428 V50 L431 10 L434 50 V100 H438 V160 H444 V220 H450 V280 H458 V360"/>
+                <path d="M424 160 H438 M418 220 H444 M412 280 H450"/>
+                <!-- Mid towers -->
+                <path d="M472 360 V170 L490 138 V360"/>
+                <path d="M498 360 V188 L514 160 V360"/>
+                <path d="M524 360 V240 H550 V360"/>
+                <!-- Burj Al Arab sail -->
+                <path d="M566 360 V180 Q626 222 632 360"/>
+                <path d="M566 180 L570 156 L574 180"/>
+                <path d="M566 230 Q600 250 612 300"/>
+            </g>
+        </svg>
+
+        <div class="cx-nav-shell">
+            <nav class="cx-nav" aria-label="Main">
+                <a href="https://conferix.com/" class="cx-logo" aria-label="Conferix home">
+                    <span class="cx-logo-c">C</span>onferix <span class="cx-logo-region">UAE</span>
                 </a>
-                <div class="header-actions">
-                    <a href="faq.html" class="btn-faq">FAQ</a>
-                    <a href="/uae/submit.html" class="btn-create">+ Create Event</a>
-                    <button id="login-btn" class="btn-login">Log In</button>
-                    <button id="signup-btn" class="btn-signup">Sign Up</button>
+                <button class="cx-nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+                <div class="cx-nav-menu">
+                    <ul class="cx-nav-links">
+                        <li><a href="/uae/" class="active" aria-current="page">UAE</a></li>
+                        <li><a href="/usa/">USA</a></li>
+                        <li><a href="/sudan/">Impact</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="/uae/submit.html">+ Create Event</a></li>
+                        <li><button id="login-btn" class="cx-nav-login" type="button">Log In</button></li>
+                    </ul>
+                    <button id="signup-btn" class="cx-btn cx-btn-grad cx-btn-sm" type="button">Get Alerts</button>
                 </div>
-            </div>
+            </nav>
+        </div>
+
+        <div class="cx-hero-copy">
+            <h1 class="cx-hero-title">UAE Professional<br>Events, <span class="cx-gold">Curated</span></h1>
+            <p class="cx-hero-sub">Conferences, summits &amp; industry forums across all emirates</p>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="container">
-            <h2 class="hero-headline">Your Gateway to Curated Professional Events</h2>
-            <p class="hero-subtitle">Conferences, summits & industry forums across all emirates</p>
-            <button class="hero-cta" onclick="openLoginModal()">Get Personalized Alerts</button>
+    <!-- Docked frosted-glass filter bar -->
+    <section class="cx-filter-dock" id="filters" aria-label="Filter events">
+        <div class="cx-filterbar">
+            <div class="multi-select" id="month-select">
+                <button type="button" class="cx-chip multi-select-btn" id="month-btn">All Months ▾</button>
+                <div class="multi-select-dropdown single-select" id="month-dropdown">
+                    <label><input type="radio" name="filter-month" value=""> All Months</label>
+                </div>
+            </div>
+
+            <div class="multi-select" id="industry-select">
+                <button type="button" class="cx-chip multi-select-btn" id="industry-btn">All Industries ▾</button>
+                <div class="multi-select-dropdown" id="industry-dropdown">
+                    <label><input type="checkbox" value="Tech & AI"> Tech & AI</label>
+                    <label><input type="checkbox" value="Finance"> Finance</label>
+                    <label><input type="checkbox" value="Legal"> Legal</label>
+                    <label><input type="checkbox" value="Healthcare"> Healthcare</label>
+                    <label><input type="checkbox" value="Real Estate & Construction"> Real Estate & Construction</label>
+                    <label><input type="checkbox" value="Hospitality & F&B"> Hospitality & F&B</label>
+                    <label><input type="checkbox" value="Energy & Government"> Energy & Government</label>
+                    <label><input type="checkbox" value="Startups"> Startups</label>
+                    <label><input type="checkbox" value="General"> General</label>
+                </div>
+            </div>
+
+            <div class="multi-select" id="city-select">
+                <button type="button" class="cx-chip multi-select-btn" id="city-btn">All Emirates ▾</button>
+                <div class="multi-select-dropdown" id="city-dropdown">
+                    <label><input type="checkbox" value="Dubai"> Dubai</label>
+                    <label><input type="checkbox" value="Abu Dhabi"> Abu Dhabi</label>
+                    <label><input type="checkbox" value="Sharjah"> Sharjah</label>
+                    <label><input type="checkbox" value="Ajman"> Ajman</label>
+                    <label><input type="checkbox" value="Ras Al Khaimah"> Ras Al Khaimah</label>
+                    <label><input type="checkbox" value="Fujairah"> Fujairah</label>
+                    <label><input type="checkbox" value="Umm Al Quwain"> Umm Al Quwain</label>
+                </div>
+            </div>
+
+            <button id="clear-filters" class="cx-clear" type="button">Clear All</button>
         </div>
     </section>
 
-    <!-- Filters Section (Sticky) -->
-    <section class="filters-section" id="filters">
-        <div class="container">
-            <div class="filter-chips">
-
-                <!-- Month Filter (custom dropdown) -->
-                <div class="multi-select" id="month-select">
-                    <button type="button" class="filter-chip multi-select-btn" id="month-btn">
-                        All Months ▾
-                    </button>
-                    <div class="multi-select-dropdown single-select" id="month-dropdown">
-                        <label><input type="radio" name="filter-month" value=""> All Months</label>
-                    </div>
-                </div>
-
-                <!-- Industry Filter (Multi-select) -->
-                <div class="multi-select" id="industry-select">
-                    <button type="button" class="filter-chip multi-select-btn" id="industry-btn">
-                        All Industries ▾
-                    </button>
-                    <div class="multi-select-dropdown" id="industry-dropdown">
-                        <label><input type="checkbox" value="Tech & AI"> Tech & AI</label>
-                        <label><input type="checkbox" value="Finance"> Finance</label>
-                        <label><input type="checkbox" value="Legal"> Legal</label>
-                        <label><input type="checkbox" value="Healthcare"> Healthcare</label>
-                        <label><input type="checkbox" value="Real Estate & Construction"> Real Estate & Construction</label>
-                        <label><input type="checkbox" value="Hospitality & F&B"> Hospitality & F&B</label>
-                        <label><input type="checkbox" value="Energy & Government"> Energy & Government</label>
-                        <label><input type="checkbox" value="Startups"> Startups</label>
-                        <label><input type="checkbox" value="General"> General</label>
-                    </div>
-                </div>
-
-
-                <!-- City Filter (Multi-select) -->
-                <div class="multi-select" id="city-select">
-                    <button type="button" class="filter-chip multi-select-btn" id="city-btn">
-                        All Emirates ▾
-                    </button>
-                    <div class="multi-select-dropdown" id="city-dropdown">
-                        <label><input type="checkbox" value="Dubai"> Dubai</label>
-                        <label><input type="checkbox" value="Abu Dhabi"> Abu Dhabi</label>
-                        <label><input type="checkbox" value="Sharjah"> Sharjah</label>
-                        <label><input type="checkbox" value="Ajman"> Ajman</label>
-                        <label><input type="checkbox" value="Ras Al Khaimah"> Ras Al Khaimah</label>
-                        <label><input type="checkbox" value="Fujairah"> Fujairah</label>
-                        <label><input type="checkbox" value="Umm Al Quwain"> Umm Al Quwain</label>
-                    </div>
-                </div>
-
-                <!-- Clear Filters -->
-                <button id="clear-filters" class="btn-text">Clear All</button>
-
+    <!-- Events -->
+    <main class="cx-events">
+        <!-- Skeleton placeholders while events load -->
+        <div id="loading" class="cx-loading" aria-label="Loading events">
+            <div class="cx-grid">
+                <div class="cx-skel"><span class="cx-skel-pill"></span><span class="cx-skel-line w90"></span><span class="cx-skel-line w70"></span><span class="cx-skel-line w40 sm"></span><span class="cx-skel-pill sm"></span></div>
+                <div class="cx-skel"><span class="cx-skel-pill"></span><span class="cx-skel-line w80"></span><span class="cx-skel-line w60"></span><span class="cx-skel-line w40 sm"></span><span class="cx-skel-pill sm"></span></div>
+                <div class="cx-skel"><span class="cx-skel-pill"></span><span class="cx-skel-line w90"></span><span class="cx-skel-line w50"></span><span class="cx-skel-line w40 sm"></span><span class="cx-skel-pill sm"></span></div>
+                <div class="cx-skel"><span class="cx-skel-pill"></span><span class="cx-skel-line w70"></span><span class="cx-skel-line w80"></span><span class="cx-skel-line w40 sm"></span><span class="cx-skel-pill sm"></span></div>
             </div>
         </div>
-    </section>
 
-    <!-- Main Events Container -->
-    <main class="events-container">
-        <div class="container">
+        <div id="events-grid" class="cx-grid events-grid"></div>
 
-            <!-- Loading State -->
-            <div id="loading" class="loading">
-                <div class="loading-spinner"></div>
-                <p>Loading professional events...</p>
-            </div>
-
-            <!-- Events Grid -->
-            <div id="events-grid" class="events-grid">
-                <!-- Event cards populated by JavaScript -->
-            </div>
-
-            <!-- Empty State -->
-            <div id="empty-state" class="empty-state" style="display: none;">
-                <div class="empty-icon">📅</div>
-                <h3>No events found</h3>
-                <p>Try adjusting your filters or check back later for new events.</p>
-                <button id="reset-filters" class="btn-primary">Show All Events</button>
-            </div>
-
+        <div id="empty-state" class="cx-empty" style="display: none;">
+            <h3>No events match these filters</h3>
+            <p>Try another month, industry or emirate.</p>
+            <button id="reset-filters" class="cx-btn cx-btn-dark" type="button" onclick="clearFilters()">Show All Events</button>
         </div>
+
+        <!-- Inline weekly digest CTA -->
+        <section class="cx-digest" id="newsletter" aria-labelledby="digest-title">
+            <h2 id="digest-title">Never Miss a UAE Event &mdash; Delivered <span class="cx-gold">Every Saturday</span></h2>
+            <p class="cx-digest-sub">Your week ahead, filtered by your industries and emirates.</p>
+            <form class="cx-digest-form" onsubmit="startDigestSignup(event)">
+                <input type="email" id="digest-email" placeholder="Enter your email" required aria-label="Email address">
+                <button type="submit" class="cx-btn cx-btn-grad">Subscribe</button>
+            </form>
+        </section>
     </main>
 
-    <!-- CTA Section -->
-    <section class="newsletter-section" id="newsletter">
-        <div class="container">
-            <div class="newsletter-box">
-                <h2>Never Miss an Event</h2>
-                <p>Sign up and get curated events by your industry and emirate interest, delivered every Monday.</p>
-                <div style="display:flex;flex-direction:column;gap:var(--space-sm);max-width:320px;margin:var(--space-lg) auto 0;">
-                    <button class="newsletter-btn" onclick="openLoginModal()">Sign Up</button>
-                    <a href="/uae/submit.html" style="text-align:center;padding:var(--space-sm) var(--space-lg);border:1.5px solid rgba(255,255,255,0.3);border-radius:var(--radius-md);color:var(--white);text-decoration:none;font-weight:600;font-size:var(--font-base);">Create an Event</a>
-                </div>
-            </div>
+    <footer class="cx-footer">
+        <div class="cx-footer-links">
+            <a href="/uae/submit.html">+ Create Your Event &mdash; It's Free</a>
+            <a href="faq.html">FAQ</a>
+            <a href="https://conferix.com/about.html">About</a>
+            <a href="https://conferix.com/privacy.html">Privacy</a>
+            <a href="https://conferix.com/terms.html">Terms</a>
         </div>
-    </section>
-
-    <!-- Footer CTA -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p style="margin-bottom: var(--space-md);">
-                    <a href="/uae/submit.html" style="color: var(--accent-gold); text-decoration: none; font-weight: 600;">
-                        + Create Your Event - It's Free
-                    </a>
-                </p>
-                <p>&copy; 2026 Conferix. All rights reserved.</p>
-                <p class="footer-note">Curated weekly for UAE business professionals</p>
-            </div>
-        </div>
+        <p>&copy; 2026 Conferix. All rights reserved. Curated weekly for UAE business professionals.</p>
     </footer>
 
     <!-- Event Detail Modal (Single Reusable Modal) -->
@@ -248,7 +251,7 @@
 
             <div class="modal-body">
                 <h2 style="margin-bottom:var(--space-sm);color:var(--navy-dark);font-family:var(--font-serif);font-weight:400;">Sign Up for Alerts</h2>
-                <p class="modal-subtitle">Choose your preferences and get personalized event alerts every Monday.</p>
+                <p class="modal-subtitle">Choose your preferences and get personalized event alerts every Saturday for the week ahead.</p>
 
                 <form id="login-form" onsubmit="handleLoginSubmit(event)">
                     <input type="text" id="login-name" name="first_name" placeholder="Your name" required class="input-field" aria-label="Your name">
@@ -328,6 +331,7 @@
     <script src="js/filters.js"></script>
     <script src="js/modal.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/layout.js"></script>
 
 </body>
 </html>
