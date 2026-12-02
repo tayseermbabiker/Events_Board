@@ -56,12 +56,24 @@ class ExpocityScraper extends BaseScraper {
   async scrape() {
     logger.info(this.name, `Fetching: ${LISTING_URL}`);
     await this.page.goto(LISTING_URL, { waitUntil: 'domcontentloaded' });
-    await this.page.waitForTimeout(8000);
+    try {
+      await this.page.waitForFunction(() => window.__NUXT__ && window.__NUXT__.data, null, { timeout: 30000 });
+    } catch { /* fall through to the empty-result warning below */ }
+    await this.page.waitForTimeout(2000);
 
-    // Extract events from __NUXT__.data[0].eventsRaw
+    // Events live in __NUXT__.data[*] - key was `eventsRaw`, renamed to `items` (Dec 2026).
+    // Find any array whose entries look like events (title + eventTimingJson) so future renames don't break us.
     const nuxtEvents = await this.page.evaluate(() => {
       try {
-        const raw = window.__NUXT__ && window.__NUXT__.data && window.__NUXT__.data[0] && window.__NUXT__.data[0].eventsRaw;
+        const data = window.__NUXT__ && window.__NUXT__.data;
+        const blocks = Array.isArray(data) ? data : (data ? [data] : []);
+        let raw = null;
+        for (const block of blocks) {
+          if (!block) continue;
+          const candidates = [block.eventsRaw, block.items, ...Object.values(block)];
+          raw = candidates.find(v => Array.isArray(v) && v.length && v[0] && v[0].title && 'eventTimingJson' in v[0]);
+          if (raw) break;
+        }
         if (!raw || !Array.isArray(raw)) return null;
 
         return raw.map(ev => {
@@ -86,10 +98,14 @@ class ExpocityScraper extends BaseScraper {
 
           // Extract subtype slugs for filtering
           const subtypeSlugs = [];
+          const subtypeTitles = [];
           try {
             const subtypes = ev.subtypeCollection && ev.subtypeCollection.items;
             if (subtypes) {
-              subtypes.forEach(s => { if (s.slug) subtypeSlugs.push(s.slug); });
+              subtypes.forEach(s => {
+                if (s.slug) subtypeSlugs.push(s.slug);
+                if (s.title) subtypeTitles.push(s.title);
+              });
             }
           } catch (e) {}
 
@@ -107,8 +123,10 @@ class ExpocityScraper extends BaseScraper {
             slug: ev.slug || '',
             dates: dates,
             subtypeSlugs: subtypeSlugs,
+            subtypeTitles: subtypeTitles,
             imageUrl: imageUrl,
             price: ev.price && ev.price.adult ? ev.price.adult : null,
+            venue: ev.location && ev.location.displayName ? ev.location.displayName : null,
           };
         });
       } catch (e) {
@@ -117,7 +135,7 @@ class ExpocityScraper extends BaseScraper {
     });
 
     if (!nuxtEvents || nuxtEvents.length === 0) {
-      logger.warn(this.name, 'No events found in __NUXT__.data[0].eventsRaw');
+      logger.warn(this.name, 'No event array found in __NUXT__.data (page structure may have changed)');
       return [];
     }
 
@@ -157,17 +175,21 @@ class ExpocityScraper extends BaseScraper {
 
       if (raw.dates.length > 0) {
         // Each date entry is a time range; we want the earliest date and latest date
-        const allDates = [];
+        const starts = [];
+        const ends = [];
         for (const dateStr of raw.dates) {
-          // Split "start - end" and take the start part
-          const startPart = dateStr.split(' - ')[0].trim();
-          allDates.push(startPart);
+          // "start - end" range: keep both halves so multi-day single entries keep their end date
+          const [startPart, endPart] = dateStr.split(' - ').map(x => (x || '').trim());
+          if (startPart) starts.push(startPart);
+          if (endPart) ends.push(endPart);
         }
 
-        allDates.sort();
-        startDate = allDates[0];
-        if (allDates.length > 1) {
-          endDate = allDates[allDates.length - 1];
+        starts.sort();
+        ends.sort();
+        startDate = starts[0];
+        const lastEnd = ends.length ? ends[ends.length - 1] : starts[starts.length - 1];
+        if (lastEnd && lastEnd.slice(0, 10) !== startDate.slice(0, 10)) {
+          endDate = lastEnd;
         }
       }
 
@@ -183,11 +205,12 @@ class ExpocityScraper extends BaseScraper {
         description: '',
         start_date: startDate,
         end_date: endDate,
-        venue_name: 'Expo City Dubai',
-        venue_address: 'Expo City Dubai, Dubai South',
+        venue_name: raw.venue || 'Expo City Dubai',
+        venue_address: raw.venue && /exhibition centre/i.test(raw.venue) ? 'Dubai Exhibition Centre, Expo City Dubai, Dubai South' : 'Expo City Dubai, Dubai South',
         city: 'Dubai',
         organizer: 'Expo City Dubai',
-        industry: classifyIndustry(raw.title),
+        // Expo City tags tech events with subtype "Technology" (e.g. GITEX) - titles alone often don't say so
+        industry: raw.subtypeTitles.some(t => /technolog/i.test(t)) ? 'Technology' : classifyIndustry(raw.title),
         is_free: false,
         registration_url: registrationUrl,
         image_url: raw.imageUrl,

@@ -1,3 +1,5 @@
+const path = require('path');
+const fs = require('fs');
 const config = require('./config');
 const logger = require('./utils/logger');
 const pLimit = require('p-limit');
@@ -60,15 +62,18 @@ async function runSource({ key, source, Cls }) {
   try {
     const scraper = new Cls();
     const events = await scraper.run();
+    const health = scraper.fatalError
+      ? `crashed — ${scraper.fatalError}`
+      : (scraper.rawCount === 0 ? 'read 0 items from the page (layout change or blocked?)' : null);
 
     if (events.length === 0) {
       logger.info('Runner', `${key}: no events scraped`);
-      return { key, status: 'empty', count: 0 };
+      return { key, status: 'empty', count: 0, health };
     }
 
     await postBatch({ source, events });
     logger.info('Runner', `--- ${key} DONE (${events.length} events) ---`);
-    return { key, status: 'ok', count: events.length };
+    return { key, status: 'ok', count: events.length, health };
   } catch (err) {
     logger.error('Runner', `${key} failed: ${err.message}`);
     return { key, status: 'error', count: 0, error: err.message };
@@ -93,8 +98,8 @@ async function main() {
 
   for (const r of settled) {
     if (r.status === 'fulfilled') {
-      const { key, status, count, error } = r.value;
-      summary[key] = { status, count, ...(error && { error }) };
+      const { key, status, count, error, health } = r.value;
+      summary[key] = { status, count, ...(error && { error }), ...(health && { health }) };
       totalEvents += count;
       if (status === 'error') errorCount++;
     } else {
@@ -106,7 +111,35 @@ async function main() {
   }
 
   logger.info('Runner', `Total events posted: ${totalEvents}, Source errors: ${errorCount}`);
+  writeHealthReport(summary);
   printSummary(summary, startTime);
+}
+
+// Write scrape-health.md when any source looks broken, so the workflow can open/update a GitHub issue.
+// "Broken" = read 0 items from the page (layout change / blocked), crashed, or failed to save.
+// A source that read items but filtered them all out (no professional events right now) is NOT an alert.
+function writeHealthReport(summary, extraLines = []) {
+  const lines = [];
+  for (const [key, val] of Object.entries(summary)) {
+    if (val.status === 'skipped') continue;
+    if (val.status === 'error') lines.push(`- **${key}**: error — ${val.error}`);
+    else if (val.health) lines.push(`- **${key}**: ${val.health}`);
+  }
+  lines.push(...extraLines);
+  const file = path.join(__dirname, '..', 'scrape-health.md');
+  if (lines.length === 0) {
+    if (fs.existsSync(file)) fs.unlinkSync(file);
+    return;
+  }
+  const body = [
+    `### Scrape health — ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
+    '',
+    'These sources need attention (the rest of the run completed normally):',
+    '',
+    ...lines,
+  ].join('\n');
+  fs.writeFileSync(file, body + '\n');
+  logger.warn('Runner', `Health issues found:\n${lines.join('\n')}`);
 }
 
 function printSummary(summary, startTime) {

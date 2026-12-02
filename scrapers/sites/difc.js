@@ -14,7 +14,56 @@ const SKIP_PATTERNS = [
   /fashion\s+show/i, /yoga/i, /fitness/i, /run\s+club/i,
   /game\s*night/i, /trivia/i, /karaoke/i, /open\s+mic/i,
   /comedy/i, /paint/i, /movie\s+night/i, /book\s+club/i,
+  /marathon/i, /\brun\b/i, /\bmiglia\b/i, /l.?[ée]tape/i, /\bjuniors?\b/i,
+  /cycl(ing|e)\b/i, /\bride\b/i,
 ];
+
+const MONTHS = {
+  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+};
+
+function iso(y, m, d) {
+  return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+function monthIdx(name) {
+  return name ? MONTHS[name.slice(0, 3).toLowerCase()] : undefined;
+}
+
+/**
+ * Card date formats seen on difc.com:
+ *   "Date : 08 Dec 2026"
+ *   "12 - 15 November 2026"
+ *   "31 October - 29 November 2026"
+ *   "1 November 2026 - 30 April 2027"
+ *   "Available till 31 March 2026" / "Open to public until 31 May 2026"
+ */
+function parseCardDates(text) {
+  const t = text.replace(/\s+/g, ' ');
+
+  const range = t.match(/(\d{1,2})(?:\s+([A-Za-z]+))?(?:\s+(\d{4}))?\s*[-–]\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+  if (range) {
+    const [, sd, smName, sy, ed, emName, ey] = range;
+    const em = monthIdx(emName);
+    const sm = smName ? monthIdx(smName) : em;
+    if (em !== undefined && sm !== undefined) {
+      const startYear = sy ? +sy : (sm > em ? +ey - 1 : +ey);
+      return { start: iso(startYear, sm, +sd), end: iso(+ey, em, +ed) };
+    }
+  }
+
+  const single = t.match(/Date\s*:\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/i);
+  if (single && monthIdx(single[2]) !== undefined) {
+    return { start: iso(+single[3], monthIdx(single[2]), +single[1]), end: null };
+  }
+
+  const till = t.match(/(?:Available till|Open to public until)\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/i);
+  if (till && monthIdx(till[2]) !== undefined) {
+    const now = new Date();
+    return { start: iso(now.getFullYear(), now.getMonth(), now.getDate()), end: iso(+till[3], monthIdx(till[2]), +till[1]) };
+  }
+
+  return { start: null, end: null };
+}
 
 class DifcScraper extends BaseScraper {
   constructor() {
@@ -23,18 +72,33 @@ class DifcScraper extends BaseScraper {
 
   async scrape() {
     logger.info(this.name, `Fetching: ${PAGE_URL}`);
-    await this.page.goto(PAGE_URL, { waitUntil: 'domcontentloaded' });
-    await this.page.waitForTimeout(8000);
+    const response = await this.page.goto(PAGE_URL, { waitUntil: 'domcontentloaded' });
+
+    // Cards hydrate client-side; on GitHub's runners a fixed 8s wait found nothing
+    try {
+      await this.page.waitForSelector('.card-wrapper a[href*="/whats-on/events/"]', { state: 'attached', timeout: 30000 });
+    } catch {
+      const diag = await this.page.evaluate(() => ({
+        title: document.title,
+        textLen: document.body ? document.body.innerText.length : 0,
+        sample: document.body ? document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) : '',
+      })).catch(() => ({}));
+      logger.warn(this.name, `No event cards after 30s (HTTP ${response ? response.status() : '?'}, title="${diag.title}", text=${diag.textLen} chars): ${diag.sample}`);
+      return [];
+    }
 
     // Click "Load More" to get all events
     let loadMoreClicks = 0;
     while (loadMoreClicks < 5) {
+      const before = await this.page.$$eval('.card-wrapper', els => els.length);
       const loadMore = await this.page.$('button:has-text("Load More"), button:has-text("Show More"), [class*="load-more"]');
       if (!loadMore) break;
       try {
         await loadMore.click();
         await this.page.waitForTimeout(3000);
         loadMoreClicks++;
+        const after = await this.page.$$eval('.card-wrapper', els => els.length);
+        if (after <= before) break; // nothing new loaded
         logger.info(this.name, `Clicked Load More (${loadMoreClicks})`);
       } catch { break; }
     }
@@ -59,29 +123,14 @@ class DifcScraper extends BaseScraper {
         const title = link.textContent.trim();
         if (!title || title.length < 3) continue;
 
-        const cardText = card.textContent;
-
-        // Parse dates: "Date : 03 Feb 2026" or "Available till 31 March 2026" or "Open to public until 31 May 2026"
-        let dateText = null;
-        const exactDate = cardText.match(/Date\s*:\s*(\d{1,2}\s+\w+\s+\d{4})/i);
-        const tillDate = cardText.match(/(?:Available till|Open to public until)\s+(\d{1,2}\s+\w+\s+\d{4})/i);
-
-        if (exactDate) {
-          dateText = exactDate[1];
-        } else if (tillDate) {
-          // For ongoing events, use today as start date
-          const now = new Date();
-          dateText = `${now.getDate()} ${now.toLocaleString('en', {month: 'short'})} ${now.getFullYear()}`;
-        }
-
         const img = card.querySelector('img');
 
         results.push({
           title,
           href,
           slug,
-          dateText,
-          img: img?.src || null,
+          cardText: card.innerText || card.textContent || '',
+          img: img?.currentSrc || img?.src || null,
         });
       }
 
@@ -101,11 +150,17 @@ class DifcScraper extends BaseScraper {
 
     logger.info(this.name, `${professional.length} professional events (${events.length - professional.length} skipped)`);
 
-    return professional.map(ev => ({
+    const withDates = professional.map(ev => ({ ...ev, ...parseCardDates(ev.cardText) }))
+      .filter(ev => {
+        if (!ev.start) logger.warn(this.name, `No parseable date for: ${ev.title} - "${ev.cardText.replace(/\s+/g, ' ').slice(0, 80)}"`);
+        return !!ev.start;
+      });
+
+    return withDates.map(ev => ({
       title: ev.title,
       description: '',
-      start_date: ev.dateText,
-      end_date: null,
+      start_date: ev.start,
+      end_date: ev.end,
       venue_name: 'Dubai International Financial Centre',
       venue_address: 'DIFC, Sheikh Zayed Road, Dubai',
       city: 'Dubai',
