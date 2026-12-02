@@ -14,7 +14,9 @@ module.exports = {
 
   scrapers: {
     eventbrite: { enabled: false },
-    difc:      { enabled: true },
+    // difc.com's Vercel bot check blocks GitHub's data-centre IPs (HTTP 429), so DIFC is scraped
+    // from a home PC instead: `node scrapers/run-all.js --only difc` (see scripts/run-difc-local.cmd)
+    difc:      { enabled: !process.env.GITHUB_ACTIONS },
     adgm:      { enabled: true },
     meetup:    { enabled: false },
     dwtc:      { enabled: true },

@@ -51,9 +51,16 @@ async function postBatch(payload) {
   return json;
 }
 
+// Optional: `node scrapers/run-all.js --only difc[,adgm]` runs just those sources (ignores the enabled flag)
+const onlyArg = process.argv.find(a => a.startsWith('--only'));
+const ONLY = onlyArg
+  ? (onlyArg.includes('=') ? onlyArg.split('=')[1] : process.argv[process.argv.indexOf(onlyArg) + 1] || '')
+      .split(',').map(x => x.trim().toLowerCase()).filter(Boolean)
+  : null;
+
 // Scrape + POST a single source, isolated so a failure can't take down the run
 async function runSource({ key, source, Cls }) {
-  if (!config.scrapers[key]?.enabled) {
+  if (!ONLY && !config.scrapers[key]?.enabled) {
     logger.info('Runner', `Skipping ${key} (disabled)`);
     return { key, status: 'skipped', count: 0 };
   }
@@ -89,7 +96,7 @@ async function main() {
   // Run all sources in parallel (4 at a time). Promise.allSettled means one
   // scraper crashing doesn't kill the others — each result is independent.
   const settled = await Promise.allSettled(
-    ALL_SCRAPERS.map(s => limit(() => runSource(s)))
+    ALL_SCRAPERS.filter(s => !ONLY || ONLY.includes(s.key)).map(s => limit(() => runSource(s)))
   );
 
   const summary = {};
