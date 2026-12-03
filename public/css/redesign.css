@@ -721,3 +721,18 @@ body.cx-page .faq-cta .btn:hover { background: var(--cx-grad); transform: transl
   .cxm-btn:not(.cxm-icon-btn) { grid-column: span 3; }
   .cxm-icon-btn { grid-column: span 2; width: auto; }
 }
+
+/* ── Card description (2-line teaser) + bottom-aligned footer ── */
+.cx-card-desc {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #52525B;
+  margin: -6px 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cx-card-foot { margin-top: auto; width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.cx-card-foot .cx-card-link { margin-top: 0; }

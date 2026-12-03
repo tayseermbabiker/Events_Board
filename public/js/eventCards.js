@@ -48,6 +48,15 @@ function formatCardDate(start, end) {
 
 const PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 
+// Short card description: one clean line from the organizer's text (clamped to 2 lines by CSS).
+// Returns '' when there's nothing useful, so the card simply shows no description.
+function cardDescription(event) {
+  let d = String(event.description || '').replace(/\s+/g, ' ').trim();
+  d = d.replace(/\s*\b0(\.0+)? credits? available\.?/i, '').trim();
+  if (d.length < 25 || d.toLowerCase() === String(event.title || '').toLowerCase()) return '';
+  return d;
+}
+
 function createEventCard(event) {
   const card = document.createElement('article');
   card.className = 'cx-card';
@@ -62,13 +71,17 @@ function createEventCard(event) {
 
   const pill = getIndustryPill(event.industry);
   const location = event.city || 'UAE';
+  const desc = cardDescription(event);
 
   card.innerHTML = `
     <span class="cx-pill cx-pill--${pill.cls}">${escapeHtml(pill.label)}</span>
     <h3 class="cx-card-title">${escapeHtml(truncateText(event.title, 90))}</h3>
-    <p class="cx-card-date">${escapeHtml(formatCardDate(event.start_date, event.end_date))}</p>
-    <span class="cx-loc">${PIN_SVG}${escapeHtml(location)}</span>
-    <span class="cx-card-link">View Event <span aria-hidden="true">&rarr;</span></span>
+    ${desc ? `<p class="cx-card-desc">${escapeHtml(desc)}</p>` : ''}
+    <div class="cx-card-foot">
+      <p class="cx-card-date">${escapeHtml(formatCardDate(event.start_date, event.end_date))}</p>
+      <span class="cx-loc">${PIN_SVG}${escapeHtml(location)}</span>
+      <span class="cx-card-link">View Event <span aria-hidden="true">&rarr;</span></span>
+    </div>
   `;
 
   return card;
