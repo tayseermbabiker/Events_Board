@@ -1,0 +1,307 @@
+{
+ "events": {
+  "international-appliance-and-electronics-show-2026": {
+   "hash": "811dc8c808fb651b",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "rec8MdldbKtwHZWTj",
+    "slug": "international-appliance-and-electronics-show-2026",
+    "title": "International Appliance and Electronics Show",
+    "start_date": "2026-12-15",
+    "end_date": "2026-12-17",
+    "venue_name": "Dubai World Trade Centre",
+    "city": "Dubai",
+    "organizer": "DWTC",
+    "industry": "Hospitality & F&B",
+    "registration_url": "https://www.dwtc.com/en/events/international-appliance-and-electronics-show-2026-1/",
+    "is_free": false
+   }
+  },
+  "china-home-life-2026": {
+   "hash": "c19640a926107446",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recUFurg8nqa6a2AX",
+    "slug": "china-home-life-2026",
+    "title": "China Home Life",
+    "start_date": "2026-12-15",
+    "end_date": "2026-12-17",
+    "venue_name": "Dubai World Trade Centre",
+    "city": "Dubai",
+    "organizer": "DWTC",
+    "industry": "Hospitality & F&B",
+    "registration_url": "https://www.dwtc.com/en/events/china-home-life-2026-1/",
+    "is_free": false
+   }
+  },
+  "dance-sport-championship-2026": {
+   "hash": "b0984a0a182a70a9",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recGkncQtPNjI7E9U",
+    "slug": "dance-sport-championship-2026",
+    "title": "Dance Sport Championship",
+    "start_date": "2026-12-16",
+    "end_date": "2026-12-20",
+    "venue_name": "Dubai World Trade Centre",
+    "city": "Dubai",
+    "organizer": "DWTC",
+    "industry": "Hospitality & F&B",
+    "registration_url": "https://www.dwtc.com/en/events/dance-sport-championship-2026/",
+    "is_free": false
+   }
+  },
+  "her-health-summit-community-2027": {
+   "hash": "0b67495f8a90890c",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recuzI6zeaTSHWv9l",
+    "slug": "her-health-summit-community-2027",
+    "title": "Her Health Summit (Community)",
+    "start_date": "2027-01-16",
+    "venue_name": "Expo City Dubai",
+    "venue_address": "Expo City Dubai, Dubai South",
+    "city": "Dubai",
+    "organizer": "Expo City Dubai",
+    "industry": "Healthcare",
+    "registration_url": "https://www.expocitydubai.com/en/things-to-do/events-and-workshops/her-health-summit-community/",
+    "image_url": "https://images.ctfassets.net/r2cfrvo3y08m/3869nzjj49kpHIcM8v45Ye/3eb6414dea6b117f2629cf432db4ec2e/Kv-option2.png",
+    "is_free": false
+   }
+  },
+  "her-health-summit-industry-2027": {
+   "hash": "c96ac8c9cc42d8f4",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recwJYssj3wVjPNhY",
+    "slug": "her-health-summit-industry-2027",
+    "title": "Her Health Summit (Industry)",
+    "start_date": "2027-01-20",
+    "venue_name": "Women's Pavilion",
+    "venue_address": "Expo City Dubai, Dubai South",
+    "city": "Dubai",
+    "organizer": "Expo City Dubai",
+    "industry": "Healthcare",
+    "registration_url": "https://www.expocitydubai.com/en/things-to-do/events-and-workshops/her-health-summit-industry/",
+    "image_url": "https://images.ctfassets.net/r2cfrvo3y08m/3869nzjj49kpHIcM8v45Ye/3eb6414dea6b117f2629cf432db4ec2e/Kv-option2.png",
+    "is_free": false
+   }
+  },
+  "future-of-asset-management-middle-east-2027": {
+   "hash": "91df3fd969fff75a",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recRzAdQwRPmGecrg",
+    "slug": "future-of-asset-management-middle-east-2027",
+    "title": "Future of Asset Management Middle East 2027",
+    "start_date": "2027-04-20",
+    "venue_name": "Dubai International Financial Centre",
+    "venue_address": "DIFC, Sheikh Zayed Road, Dubai",
+    "city": "Dubai",
+    "organizer": "DIFC",
+    "industry": "Finance",
+    "registration_url": "https://www.difc.com/whats-on/events/future-of-asset-management-middle-east-2027",
+    "image_url": "https://www.difc.com/_next/image?url=https%3A%2F%2Fassets.difc.com%2Fv1%2Fmedia%2Fedge%2Fimages%2Fdubaiintern0078-difcexperie96c5-production-3253%2Fmedia%2Fproject%2Fdifcexperiences%2Fdifc%2Fdifcwebsite%2Fimages%2Fwhats-on-section%2Fimages-for-destination-events%2Ffuture-of-asset-management-middle-east%2F2026%2Fft---thumbnail.jpg%3Fh%3D244%26iar%3D0%26w%3D377&w=384&q=75",
+    "is_free": false
+   }
+  },
+  "token2049-dubai-2027": {
+   "hash": "f118cc1d8ac4614d",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recZzLftixycgMIU2",
+    "slug": "token2049-dubai-2027",
+    "title": "TOKEN2049 Dubai 2027",
+    "description": "The world's largest Web3 and crypto conference, bringing together founders, investors, and industry leaders. Postponed from 2026 to April 2027.",
+    "start_date": "2027-04-21",
+    "end_date": "2027-04-22",
+    "venue_name": "Madinat Jumeirah",
+    "city": "Dubai",
+    "organizer": "TOKEN2049",
+    "industry": "Finance",
+    "registration_url": "https://token2049.com/dubai",
+    "is_free": false
+   }
+  },
+  "seamless-fintech-me-2027": {
+   "hash": "3e802ae894e2f0d2",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recdsCfTEfIEvzt5x",
+    "slug": "seamless-fintech-me-2027",
+    "title": "Seamless Fintech ME 2027",
+    "description": "Seamless Fintech is your gateway to the Middle East’s evolving fintech and payments landscape. Engage with industry leaders, discover innovations and present your solutions through demos and presentations to foster connections and accelerate business",
+    "start_date": "2027-05-25",
+    "end_date": "2027-05-26",
+    "venue_name": "Dubai World Trade Centre",
+    "venue_address": "Dubai",
+    "city": "Dubai",
+    "organizer": "Terrapinn",
+    "industry": "Tech & AI",
+    "registration_url": "https://www.terrapinn.com/exhibition/seamless-middle-east-fintech?",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11126.gif",
+    "is_free": false
+   }
+  },
+  "seamless-digital-commerce-me-2027": {
+   "hash": "caab969ecf5453d5",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recupFGletpo8lUtp",
+    "slug": "seamless-digital-commerce-me-2027",
+    "title": "Seamless Digital Commerce ME 2027",
+    "description": "Seamless Digital Commerce unites digital marketing, retail, e-commerce, and the payments industries. Meet merchants, enterprises, and SMEs, network with attendees, learn at our conference, and explore cutting-edge solutions from top providers shaping",
+    "start_date": "2027-05-25",
+    "end_date": "2027-05-26",
+    "venue_name": "Dubai World Trade Centre",
+    "venue_address": "Dubai",
+    "city": "Dubai",
+    "organizer": "Terrapinn",
+    "industry": "Hospitality & F&B",
+    "registration_url": "https://www.terrapinn.com/exhibition/seamless-middle-east?",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11127.gif",
+    "is_free": false
+   }
+  },
+  "shop-arabia-me-2027": {
+   "hash": "b960470806c46ffe",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "reckOANVLYmKN8L5l",
+    "slug": "shop-arabia-me-2027",
+    "title": "Shop Arabia ME 2027",
+    "description": "Shop Arabia is the Middle East’s ultimate event for retail fit-out and in-store technology. Discover smart store solutions, immersive design, checkout innovations, and customer engagement tech. Co-located with Seamless Middle East 2026 in Dubai.",
+    "start_date": "2027-05-25",
+    "end_date": "2027-05-26",
+    "venue_name": "Dubai World Trade Centre",
+    "venue_address": "Dubai",
+    "city": "Dubai",
+    "organizer": "Terrapinn",
+    "industry": "Tech & AI",
+    "registration_url": "https://www.terrapinn.com/exhibition/shop-arabia?",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11128.gif",
+    "is_free": false
+   }
+  },
+  "world-utilities-congress-2027": {
+   "hash": "e3477101286db38e",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recsE6cvuvTqbs7pH",
+    "slug": "world-utilities-congress-2027",
+    "title": "WORLD UTILITIES CONGRESS",
+    "description": "Convening global energy leaders, policymakers, innovators, and industry professionals from across the power &amp; water utilities value chain to discuss the major trends and challenges shaping the industry as utilities worldwide work to deliver secure, sustainable, and affordable energy.",
+    "start_date": "2027-05-25",
+    "end_date": "2027-05-27",
+    "city": "Dubai",
+    "organizer": "DMG Events",
+    "industry": "Energy & Government",
+    "registration_url": "https://www.worldutilitiescongress.com/",
+    "image_url": "https://www.worldutilitiescongress.com//media/c52lbyws/wuc-logo.png",
+    "is_free": false
+   }
+  },
+  "workspace-2027": {
+   "hash": "0beea31482a35c69",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "reccPwspYAlYMnjUp",
+    "slug": "workspace-2027",
+    "title": "Workspace",
+    "description": "Experience the future of work at WORKSPACE. Explore office design, tech and wellness innovations on 1 - 3 June 2027 at Dubai World Trade Centre.",
+    "start_date": "2027-06-01",
+    "end_date": "2027-06-03",
+    "city": "Dubai",
+    "organizer": "DMG Events",
+    "industry": "Tech & AI",
+    "registration_url": "https://www.workspaceexhibition.com/",
+    "image_url": "https://www.workspaceexhibition.com/wp-content/themes/bb-theme-child/assets/images/icons/Icon-left-arrow.svg",
+    "is_free": false
+   }
+  },
+  "the-hotel-show-2027": {
+   "hash": "1c2d75ab598cd289",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recUXNgA0gtNWZ39o",
+    "slug": "the-hotel-show-2027",
+    "title": "The Hotel Show",
+    "description": "The Hotel Show taking place from 1 - 3 June 2027 | Dubai World Trade Centre, Discover the latest trends, innovations, and solutions in the hospitality industry.",
+    "start_date": "2027-06-01",
+    "end_date": "2027-06-03",
+    "city": "Dubai",
+    "organizer": "DMG Events",
+    "industry": "Hospitality & F&B",
+    "registration_url": "https://www.thehotelshow.com/",
+    "image_url": "https://www.thehotelshow.com/wp-content/themes/bb-theme-child/assets/images/icons/Icon-left-arrow.svg",
+    "is_free": false
+   }
+  },
+  "solar-and-storage-live-middle-east-2027": {
+   "hash": "39ea049647e61e95",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recS3aJSxqLDnlk4k",
+    "slug": "solar-and-storage-live-middle-east-2027",
+    "title": "Solar & Storage Live Middle East 2027",
+    "description": "Solar & Storage Live Middle East is the region’s solar and energy storage exhibition that celebrates the technologies at the forefront of the transition to a greener, smarter, more decentralised energy system.",
+    "start_date": "2027-09-07",
+    "end_date": "2027-09-08",
+    "venue_name": "Dubai World Trade Centre",
+    "venue_address": "Dubai",
+    "city": "Dubai",
+    "organizer": "Terrapinn",
+    "industry": "Energy & Government",
+    "registration_url": "https://www.terrapinn.com/exhibition/solar-storage-live-dubai?",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11134.gif",
+    "is_free": false
+   }
+  },
+  "growtech-middle-east-2027": {
+   "hash": "2f86a1d96d973085",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recBIZF46sPTKNnHb",
+    "slug": "growtech-middle-east-2027",
+    "title": "Growtech Middle East",
+    "description": "Growtech Middle East, formerly AgraME, is a leading B2B exhibition for agriculture, food production and farming innovation in Dubai. The event brings together global suppliers, buyers and industry professionals to showcase the latest solutions in agriculture, agri-tech, irrigation, aquaculture, live",
+    "start_date": "2027-09-07",
+    "end_date": "2027-09-08",
+    "venue_name": "Dubai World Trade Centre",
+    "venue_address": "Dubai, UAE",
+    "city": "Dubai",
+    "organizer": "Informa Connect",
+    "industry": "Tech & AI",
+    "registration_url": "https://informaconnect.com/agra-middle-east/",
+    "image_url": "https://knect365.imgix.net/uploads/WEBSITE-ASSETS-6--6df658e1aa0a70f6a9989bad65c11840.webp?auto=format&fit=max&w=1920",
+    "is_free": false
+   }
+  },
+  "arablab-live-2027": {
+   "hash": "4027b956c6da59b1",
+   "lastmod": "2026-12-13",
+   "data": {
+    "id": "recp6soeGX22fCfPy",
+    "slug": "arablab-live-2027",
+    "title": "ARABLAB LIVE 2027",
+    "description": "ARABLAB LIVE is the region’s longest running and largest show for the laboratory and analytical industry. Explore the latest in laboratory technology, analysis, biotechnology, chemicals, and innovation.",
+    "start_date": "2027-10-11",
+    "end_date": "2027-10-13",
+    "venue_name": "Dubai World Trade Centre",
+    "venue_address": "Dubai",
+    "city": "Dubai",
+    "organizer": "Terrapinn",
+    "industry": "Tech & AI",
+    "registration_url": "https://www.terrapinn.com/exhibition/arablab-live?",
+    "image_url": "https://www.terrapinn-cdn.com/logos/E11216.gif",
+    "is_free": false
+   }
+  }
+ },
+ "pages": {
+  "https://conferix.com/uae/faq.html": {
+   "hash": "120153d6c89c0409",
+   "lastmod": "2026-12-13"
+  }
+ }
+}
