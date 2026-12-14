@@ -164,13 +164,13 @@
    }
   },
   "shop-arabia-me-2027": {
-   "hash": "b960470806c46ffe",
-   "lastmod": "2026-12-13",
+   "hash": "e73ab8782247896e",
+   "lastmod": "2026-12-14",
    "data": {
     "id": "reckOANVLYmKN8L5l",
     "slug": "shop-arabia-me-2027",
     "title": "Shop Arabia ME 2027",
-    "description": "Shop Arabia is the Middle East’s ultimate event for retail fit-out and in-store technology. Discover smart store solutions, immersive design, checkout innovations, and customer engagement tech. Co-located with Seamless Middle East 2026 in Dubai.",
+    "description": "Shop Arabia is the Middle East’s ultimate event for retail fit-out and in-store technology. Discover smart store solutions, immersive design, checkout innovations, and customer engagement tech. Co-located with Seamless Middle East 2027 in Dubai.",
     "start_date": "2027-05-25",
     "end_date": "2027-05-26",
     "venue_name": "Dubai World Trade Centre",
@@ -278,15 +278,15 @@
    }
   },
   "arablab-live-2027": {
-   "hash": "4027b956c6da59b1",
-   "lastmod": "2026-12-13",
+   "hash": "b0e23e225f5f945a",
+   "lastmod": "2026-12-14",
    "data": {
     "id": "recp6soeGX22fCfPy",
     "slug": "arablab-live-2027",
     "title": "ARABLAB LIVE 2027",
     "description": "ARABLAB LIVE is the region’s longest running and largest show for the laboratory and analytical industry. Explore the latest in laboratory technology, analysis, biotechnology, chemicals, and innovation.",
-    "start_date": "2027-10-11",
-    "end_date": "2027-10-13",
+    "start_date": "2027-10-12",
+    "end_date": "2027-10-14",
     "venue_name": "Dubai World Trade Centre",
     "venue_address": "Dubai",
     "city": "Dubai",
@@ -300,8 +300,8 @@
  },
  "pages": {
   "https://conferix.com/uae/faq.html": {
-   "hash": "120153d6c89c0409",
-   "lastmod": "2026-12-13"
+   "hash": "5dbb1d29593fb744",
+   "lastmod": "2026-12-14"
   }
  }
 }
