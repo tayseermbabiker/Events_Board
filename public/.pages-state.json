@@ -1,39 +1,5 @@
 {
  "events": {
-  "international-appliance-and-electronics-show-2026": {
-   "hash": "811dc8c808fb651b",
-   "lastmod": "2026-12-13",
-   "data": {
-    "id": "rec8MdldbKtwHZWTj",
-    "slug": "international-appliance-and-electronics-show-2026",
-    "title": "International Appliance and Electronics Show",
-    "start_date": "2026-12-15",
-    "end_date": "2026-12-17",
-    "venue_name": "Dubai World Trade Centre",
-    "city": "Dubai",
-    "organizer": "DWTC",
-    "industry": "Hospitality & F&B",
-    "registration_url": "https://www.dwtc.com/en/events/international-appliance-and-electronics-show-2026-1/",
-    "is_free": false
-   }
-  },
-  "china-home-life-2026": {
-   "hash": "c19640a926107446",
-   "lastmod": "2026-12-13",
-   "data": {
-    "id": "recUFurg8nqa6a2AX",
-    "slug": "china-home-life-2026",
-    "title": "China Home Life",
-    "start_date": "2026-12-15",
-    "end_date": "2026-12-17",
-    "venue_name": "Dubai World Trade Centre",
-    "city": "Dubai",
-    "organizer": "DWTC",
-    "industry": "Hospitality & F&B",
-    "registration_url": "https://www.dwtc.com/en/events/china-home-life-2026-1/",
-    "is_free": false
-   }
-  },
   "dance-sport-championship-2026": {
    "hash": "b0984a0a182a70a9",
    "lastmod": "2026-12-13",
