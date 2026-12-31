@@ -110,8 +110,8 @@
    }
   },
   "seamless-digital-commerce-me-2027": {
-   "hash": "caab969ecf5453d5",
-   "lastmod": "2026-12-13",
+   "hash": "68b1d7d9541a4c36",
+   "lastmod": "2026-12-31",
    "data": {
     "id": "recupFGletpo8lUtp",
     "slug": "seamless-digital-commerce-me-2027",
@@ -124,7 +124,7 @@
     "city": "Dubai",
     "organizer": "Terrapinn",
     "industry": "Hospitality & F&B",
-    "registration_url": "https://www.terrapinn.com/exhibition/seamless-middle-east?",
+    "registration_url": "https://www.terrapinn.com/exhibition/seamless-middle-east?trc=trpn-ft1",
     "image_url": "https://www.terrapinn-cdn.com/logos/E11127.gif",
     "is_free": false
    }
@@ -260,6 +260,24 @@
     "industry": "Tech & AI",
     "registration_url": "https://www.terrapinn.com/exhibition/arablab-live?",
     "image_url": "https://www.terrapinn-cdn.com/logos/E11216.gif",
+    "is_free": false
+   }
+  },
+  "pulse-series-2027": {
+   "hash": "b033b32dcee4877b",
+   "lastmod": "2026-12-31",
+   "data": {
+    "id": "recBk8gXfPUMMB685",
+    "slug": "pulse-series-2027",
+    "title": "Pulse Series",
+    "start_date": "2027-01-06",
+    "venue_name": "Dubai International Financial Centre",
+    "venue_address": "DIFC, Sheikh Zayed Road, Dubai",
+    "city": "Dubai",
+    "organizer": "DIFC",
+    "industry": "Finance",
+    "registration_url": "https://www.difc.com/whats-on/events/pulse-series",
+    "image_url": "https://www.difc.com/_next/image?url=https%3A%2F%2Fassets.difc.com%2Fv1%2Fmedia%2Fedge%2Fimages%2Fdubaiintern0078-difcexperie96c5-production-3253%2Fmedia%2Fproject%2Fdifcexperiences%2Fdifc%2Fdifcwebsite%2Fimages%2Fwhats-on-section%2Fimages-for-destination-events%2Fpulse-series%2Fupdated-pulse-series-thumbnail.png%3Fh%3D243%26iar%3D0%26w%3D376&w=384&q=75",
     "is_free": false
    }
   }
